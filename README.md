@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ClinicFinder
 
-## Getting Started
+A mobile-friendly Next.js clinic directory for Chennai. It includes six local clinic cards, live open/closed status, weekly timings, Google Maps directions, phone links, search, specialty filters, Tamil/English language switching, and dark/light themes.
 
-First, run the development server:
+## Requirements
+
+- Windows, macOS, or Linux
+- Node.js 20 or newer
+- npm 10 or newer
+
+Check the installed versions:
+
+```bash
+node --version
+npm --version
+```
+
+## Setup on a New Computer
+
+1. Extract or unzip the project folder.
+2. Open PowerShell or Command Prompt in the project folder.
+3. Install the dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open http://localhost:3000 in a browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+If port 3000 is already in use, Next.js may start on another port such as http://localhost:3001.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Commands
 
-## Learn More
+```bash
+npm run dev      # Start the local development server
+npm run build    # Create a production build
+npm run start    # Run the production build locally
+npm run lint     # Check the source code
+```
 
-To learn more about Next.js, take a look at the following resources:
+For a production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```text
+clinic-finder/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── layout.js       # Shared page layout and metadata
+│   │   ├── page.js         # Main page, search, filters and language
+│   │   └── globals.css     # Responsive and theme styles
+│   ├── components/
+│   │   └── ClinicCard.js   # Reusable clinic card component
+│   └── data/
+│       └── clinics.js      # Clinic names, timings and addresses
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Updating Clinic Data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `src/data/clinics.js` to change clinic names, doctors, specialties, addresses, phone numbers, Google Maps links, or opening hours.
+
+Each weekday uses JavaScript day numbers:
+
+- `0` - Sunday
+- `1` - Monday
+- `2` - Tuesday
+- `3` - Wednesday
+- `4` - Thursday
+- `5` - Friday
+- `6` - Saturday
+
+Use 24-hour time values, for example `["09:00", "18:30"]`. Use `null` for a closed day.
+
+## ZIP Package
+
+Do not include these folders before zipping:
+
+```text
+node_modules/
+.next/
+out/
+```
+
+`node_modules` and `.next` can be recreated automatically with `npm install` and `npm run dev` or `npm run build`.
+
+Keep these files and folders:
+
+- `src/`
+- `public/`
+- `package.json`
+- `package-lock.json`
+- `.gitignore`
+- `README.md`
+
+Optional: include `.git/` only if you want to preserve Git history. It is not required to run the app.
